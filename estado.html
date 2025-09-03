@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Serviços por Estado | TranspRÁPIDA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(to right, #0077b6, #00b4d8);
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2em;
+    }
+
+    main {
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .estado-nome {
+      font-size: 1.8em;
+      color: #0077b6;
+      margin-bottom: 10px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background-color: #e0f7fa;
+      margin: 10px 0;
+      padding: 15px;
+      border-left: 5px solid #00b4d8;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .voltar {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #0077b6;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    footer {
+      background-color: #023e8a;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Serviços Disponíveis</h1>
+  </header>
+
+  <main>
+    <div class="estado-nome" id="estadoNome">Estado</div>
+    <ul id="listaServicos">
+      <!-- Serviços serão inseridos via JavaScript -->
+    </ul>
+    <a href="index.html" class="voltar">← Voltar ao Mapa</a>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 TranspRÁPIDA Transportadora — Presença em todos os cantos do Brasil</p>
+  </footer>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const estado = urlParams.get('nome');
+
+    const servicosPorEstado = {
+      "Paraná": ["Entrega expressa em Curitiba", "Logística regional", "Rastreamento em tempo real"],
+      "São Paulo": ["Distribuição metropolitana", "Carga fracionada", "Serviço noturno"],
+      "Bahia": ["Cobertura em Salvador", "Transporte refrigerado", "Entrega porta a porta"],
+      "Minas Gerais": ["Rotas para Belo Horizonte", "Carga pesada", "Serviço de coleta"],
+      "Rio de Janeiro": ["Entrega em comunidades", "Serviço marítimo", "Logística reversa"],
+      "Rio Grande do Sul": ["Rotas interestaduais", "Carga viva", "Entrega rural"],
+      "Santa Catarina": ["Distribuição industrial", "Serviço de retorno", "Carga delicada"],
+      "Pernambuco": ["Cobertura no Recife", "Carga aérea", "Entrega agendada"],
+      "Amazonas": ["Logística fluvial", "Entrega em Manaus", "Serviço ecológico"],
+      "Distrito Federal": ["Serviço governamental", "Entrega expressa", "Rastreamento premium"]
+    };
+
+    document.getElementById("estadoNome").textContent = estado;
+
+    const lista = document.getElementById("listaServicos");
+    const servicos = servicosPorEstado[estado] || ["Serviços em breve para esta região."];
+
+    servicos.forEach(servico => {
+      const li = document.createElement("li");
+      li.textContent = servico;
+      lista.appendChild(li);
+    });
+  </script>
+
+</body>
+</html>
+

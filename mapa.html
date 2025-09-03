@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>TranspRÁPIDA - Entregamos para o Brasil</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(to right, #0077b6, #00b4d8);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.1em;
+      margin: 5px 0;
+    }
+
+    #map {
+      height: 80vh;
+      width: 100%;
+      border-top: 4px solid #0077b6;
+      border-bottom: 4px solid #0077b6;
+    }
+
+    .map-title {
+      text-align: center;
+      font-size: 1.5em;
+      margin: 30px 0 10px;
+      color: #0077b6;
+    }
+
+    footer {
+      background-color: #023e8a;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.95em;
+    }
+
+    .contact-button {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #00b4d8;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    .contact-button:hover {
+      background-color: #0077b6;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2em;
+      }
+
+      .map-title {
+        font-size: 1.2em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>TranspRÁPIDA</h1>
+    <p>Entregamos para todos os estados do Brasil com agilidade e segurança</p>
+    <p>📞 (11) 9982-7780</p>
+    <a href="contato.html" class="contact-button">Fale Conosco</a>
+  </header>
+
+  <div class="map-title">🌎 Áreas de cobertura</div>
+  <div id="map"></div>
+
+  <footer>
+    <p>&copy; 2025 TranspRÁPIDA Transportadora — Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map').setView([-15.78, -47.93], 4);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    const estados = [
+      { nome: "Paraná", lat: -24.7, lon: -51.9 },
+      { nome: "São Paulo", lat: -23.5, lon: -46.6 },
+      { nome: "Bahia", lat: -12.9, lon: -38.5 },
+      { nome: "Minas Gerais", lat: -19.9, lon: -43.9 },
+      { nome: "Rio de Janeiro", lat: -22.9, lon: -43.2 },
+      { nome: "Rio Grande do Sul", lat: -30.0, lon: -51.2 },
+      { nome: "Santa Catarina", lat: -27.6, lon: -48.5 },
+      { nome: "Pernambuco", lat: -8.0, lon: -34.9 },
+      { nome: "Amazonas", lat: -3.1, lon: -60.0 },
+      { nome: "Distrito Federal", lat: -15.8, lon: -47.9 }
+    ];
+
+    estados.forEach(e => {
+      L.circleMarker([e.lat, e.lon], {
+        radius: 10,
+        color: "#0077b6",
+        fillColor: "#90e0ef",
+        fillOpacity: 0.9
+      }).addTo(map).on('click', () => {
+        window.location.href = `estado.html?nome=${encodeURIComponent(e.nome)}`;
+      });
+    });
+  </script>
+
+</body>
+</html>
